@@ -1,0 +1,31 @@
+{
+  "_comment": "Edit this file before running export_keystroke_data.js. Do not commit this file if it contains real usernames.",
+
+  "excludeUsernames": [
+    "1", "2", "test123", "carazeng", "gnblink44@gmail.com", "lily", "123456",
+    "12345679", "21e2", "dqf3f", "lily2", "carazengca@gmail.com", "125",
+    "Rubyline", "wait", "bibi", "12", "zengyuan", "p", "carazeng13", "lily1",
+    "Test123", "cara2002"
+  ],
+  "_excludeUsernames_comment": "Carried over from export_data.py (the earlier export script found in backend/scripts/), which someone already went through the database to compile. Add any newer test/dev accounts here too if you find more (case-insensitive match).",
+
+  "dateRange": {
+    "start": "2026-03-25",
+    "end": null
+  },
+  "_dateRange_comment": "Restricts export to accounts CREATED on/after this date (users.createdAt). Note: trigger_events and user_responses have no timestamp field of their own, so they are filtered by whether their username belongs to an included account, not by their own date. An account created before the start date is excluded entirely, even if some of its activity happened after -- there is no per-question timestamp in the current schema to filter more precisely than that.",
+
+  "anonymize": false,
+  "_anonymize_comment": "If true, usernames are replaced with P001, P002, etc. in every exported file. A separate CONFIDENTIAL_username_mapping.json is created containing the real mapping -- keep that file private, do not share it or upload it alongside the paper's supplementary data.",
+
+  "minQuestionsForComplete": 12,
+  "_minQuestionsForComplete_comment": "Used only for the data quality report's 'fewer than N question rows recorded' informational flag -- not the actual completion filter (see requireFullCompletion below, which is stricter and bug-resistant).",
+
+  "requireFullCompletion": false,
+  "_requireFullCompletion_comment": "If true, ONLY participants who have at least one isCorrect:true attempt for EVERY questionId listed in totalQuestionIds would be included. Set to false: everyone who passes the account/date filters is included regardless of how many questions they finished. Every participant row (in participants.csv and the report) still gets a `fully_completed` true/false flag and a `missing_question_ids` list, derived the same bug-resistant way (checked against the questions array, not the unreliable totalQueriesSolved field), so you can filter or segment by completion status yourself during analysis without re-running the export.",
+
+  "totalQuestionIds": ["1","2","3","4","5","6","7","8","9","10","11","12"],
+  "_totalQuestionIds_comment": "The full set of questionId values a completed session must cover, to count as fully completed. Adjust if your actual stored questionId values differ from these strings -- check a sample document in MongoDB first.",
+
+  "outputDir": "./export_output"
+}
